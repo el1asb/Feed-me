@@ -13,28 +13,22 @@ from dfplayer import DFPlayer
 
 uart = UART(0, tx=Pin("TX"), rx=Pin("RX"))
 player = DFPlayer(uart)
-player.volume = 60 # Volume in percent 0 - 100
+player.volume = 100 # Volume in percent 0 - 100
 
-def play_sound_red:
-  player.play_track(1, 1)
-  player.pause()
+def play_sound_red():
+    player.play_track(1, 1)
 
-def play_sound_blue:
-  player.play_track(1, 2)
-  player.pause()
+def play_sound_blue():
+    player.play_track(1, 2)
 
-def play_sound_green:
-  player.play_track(1, 3)
-  player.pause()
+def play_sound_green():
+    player.play_track(1, 3)
 
-def play_sound_yellow:
-  player.play_track(1, 3)
-  player.pause()
+def play_sound_yellow():
+    player.play_track(1, 4)
 
-player.play() # Play the current / first track, resume playing
+def play_sound_thanks():
+    player.play_track(2, 1)
 
-player.next_track()
-sleep(5)
-player.play_track(2, 1) # Play track 1 from folder 2
-sleep(5)
-player.pause()
+def play_sound_bah():
+    player.play_track(2, 2)
