@@ -1,10 +1,11 @@
 import sh1106
-from machine import I2C
+from machine import Pin, I2C
 import framebuf
 
 width = 128
 high  = 64
-display = sh1106.SH1106_I2C(width, high, I2C(1))
+bus = I2C(1, scl=Pin("D8"), sda=Pin("D9"))
+display = sh1106.SH1106_I2C(width, high, bus)
 
 elephant = bytearray([0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 
 0xff, 0xff, 0xff, 0xff, 0xff, 0xfc, 0x3f, 0xff, 0xff, 0xff, 0x8f, 0xff, 0xff, 0xff, 0xff, 0xff, 
@@ -282,6 +283,6 @@ def show_tiger(display):
 def show_giraffe(display):
     show_image(display, giraffe)
 
-def show_random_animal(display):
+def show_random_animal():
     import random
     show_image(display, random.choice([zebra, elephant, tiger, giraffe]))
