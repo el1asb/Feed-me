@@ -52,7 +52,6 @@ while True:
                 play_sound_bah()      
                 red_light_back()  
 
-        # blaue Taste
         elif blue_pressed():
             blue_light_to()
             if wanted_color == "blue":
@@ -62,7 +61,6 @@ while True:
                 play_sound_bah()
                 blue_light_back()
 
-        # gruene Taste
         elif green_pressed():
             green_light_to()
             if wanted_color == "green":
@@ -72,7 +70,6 @@ while True:
                 play_sound_bah()
                 green_light_back()
 
-        # gelbe Taste
         elif yellow_pressed():
             yellow_light_to()
             if wanted_color == "yellow":
