@@ -1,6 +1,7 @@
 import sh1106
 from machine import Pin, I2C
 import framebuf
+import random
 
 width = 128
 high  = 64
@@ -283,6 +284,18 @@ def show_tiger(display):
 def show_giraffe(display):
     show_image(display, giraffe)
 
+last_animal = None
+
 def show_random_animal():
-    import random
-    show_image(display, random.choice([zebra, elephant, tiger, giraffe]))
+    global last_animal
+    animals = [zebra, elephant, tiger, giraffe]
+    if last_animal is not None:
+        animals = [a for a in animals if a is not last_animal]
+    
+    animal = random.choice(animals)
+    last_animal = animal
+    show_image(display, animal)
+
+def disappear():
+    display.fill(0)
+    display.show()
