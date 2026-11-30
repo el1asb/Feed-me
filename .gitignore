@@ -1,3 +1,24 @@
+# Credentials
+secrets.py
+src/secrets.py
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
 .github
 .mpy_codesupport
-.vscode
+
+# Python
+__pycache__/
+*.pyc
+
+# Arduino / build
+build/
+*.bin
+*.elf
+
+# Slicer output (upload .stl/.3mf, not printer-specific gcode)
+*.gcode
+*.bgcode

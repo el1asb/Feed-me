@@ -1,0 +1,212 @@
+# Feed me! 🐘🎨
+
+Ein physisches Lernspiel für Vorschulkinder: Ein Tier erscheint auf dem Bildschirm und wünscht sich Futter in einer bestimmten Farbe. Das Kind drückt die passende farbige Taste – eine Lichterkette trägt die „Futter-Farbe" sichtbar zum Tier, und das Tier bedankt sich (oder sagt „Bäh", wenn es die falsche Farbe war).
+
+![Fertiges Gerät](docs/assets/images/hero.jpg)
+
+▶️ **[Demo-Video ansehen](docs/assets/video/demo.mp4)**
+
+**Team:** [Giulia Breda](https://github.com/username), [Elias Benz](https://github.com/el1asb)  
+**Kurs:** Physical Computing, OST – Herbstsemester 2026
+
+[English version](README.md)
+
+---
+
+## Inhaltsverzeichnis
+- [Konzept](#konzept)
+- [Spielablauf](#spielablauf)
+- [Zentrale Interaktionen](#zentrale-interaktionen)
+- [Voraussetzungen](#voraussetzungen)
+- [Aufbau](#aufbau)
+- [Code-Überblick](#code-überblick)
+- [Credits & Lizenz](#credits--lizenz)
+- [Feedback und Fragen](#feedback-und-fragen)
+
+---
+
+## Konzept
+
+**Die Idee.** „Feed me!" ist ein kleines Spiel, bei dem Kinder Tiere mit der richtigen Farbe füttern. Auf einem kleinen Bildschirm erscheint ein Tier (Elefant, Giraffe, Tiger oder Zebra) und wünscht sich per Ton Futter in einer zufälligen Farbe. Das Kind ordnet die Farbe zu, indem es die passende von vier farbigen Tasten drückt. Eine Lichterkette trägt die gewählte Farbe sichtbar zum Tier. Stimmt die Farbe, bedankt sich das Tier und verschwindet, und das nächste Tier kommt. Ist sie falsch, gibt es ein „Bäh" und das Kind darf es nochmal versuchen.
+
+**Zielgruppe.** Vorschulkinder (ca. 3–6 Jahre), die Farben kennenlernen und zuordnen. Das Tempo ist bewusst langsam und ruhig gehalten, damit kleine Kinder ohne Stress mitkommen.
+
+**Warum physisch statt App?** Grosse, bunte Tasten zum Drücken und eine sichtbare Lichtbewegung sprechen kleine Kinder viel direkter an als ein Touchscreen. Greifen und Drücken statt Wischen, echte Knöpfe statt Glasfläche, und mehrere Kinder können gemeinsam davorstehen. Es gibt keinen Bildschirm-Stress – das Objekt lädt zum Ausprobieren ein.
+
+**[TODO (optional): Konzept-Skizze einfügen]**
+
+---
+
+## Spielablauf
+
+1. **Gerät einschalten.** Der Bildschirm ist leer, das Spiel wartet.
+2. **Play drücken.** Nach einer kurzen Pause (kindgerecht) startet das Spiel.
+3. **Tier erscheint.** Ein zufälliges Tier wird angezeigt und bleibt kurz stehen, damit das Kind es wahrnehmen kann (nie zweimal dasselbe Tier direkt hintereinander).
+4. **Farbwunsch.** Das Tier sagt per Ton, welche Farbe Futter es möchte.
+5. **Kind drückt eine Farbtaste:**
+   - **Falsche Farbe:** Das Licht fährt in dieser Farbe zum Tier, es ertönt ein „Bäh", das Licht fährt zurück – das Kind darf es erneut versuchen.
+   - **Richtige Farbe:** Das Licht fährt zum Tier, das Tier sagt „Danke" und verschwindet.
+6. **Nächstes Tier** erscheint, und es geht bei Schritt 4 weiter.
+7. **Stop** kann jederzeit gedrückt werden: Das Tier verschwindet und das Spiel pausiert, bis wieder Play gedrückt wird.
+
+---
+
+## Zentrale Interaktionen
+
+| Aktion des Kindes | Komponente (Eingabe) | Reaktion des Systems (Ausgabe) |
+|---|---|---|
+| **Play** drücken | Taster (Button-Brick) | Spiel startet, erstes Tier erscheint |
+| **Farbtaste** rot / blau / grün / gelb | ST004 4-Tasten-Modul | Lichterkette trägt die Farbe zum Tier; **richtig →** „Danke"-Ton, Tier verschwindet; **falsch →** „Bäh"-Ton |
+| **Stop** drücken | Taster (Button-Brick) | Tier verschwindet, Spiel pausiert |
+| *(Ausgabe)* Tier anzeigen | OLED-Display | zeigt ein zufälliges Tier |
+| *(Ausgabe)* Futter-Farbe | NeoPixel-Streifen (20 LEDs) | Lichtanimation zum bzw. vom Tier |
+| *(Ausgabe)* Rückmeldung | DFPlayer + Lautsprecher | Farbwunsch, „Danke", „Bäh" |
+
+**[TODO: Kurze GIFs der wichtigsten Interaktionen einfügen – nach dem Zusammenbau]**
+
+### Zustandsdiagramm
+
+```mermaid
+stateDiagram-v2
+    [*] --> Leerlauf
+
+    Leerlauf --> TierZeigen: Play gedrückt (kurze Pause)
+
+    TierZeigen --> Farbwunsch: zufälliges Tier anzeigen + Pause zum Wahrnehmen
+    Farbwunsch --> WartenAufTaste: zufällige Farbe wählen + per Ton ansagen
+
+    WartenAufTaste --> FalscheFarbe: falsche Farbtaste gedrückt
+    WartenAufTaste --> RichtigeFarbe: richtige Farbtaste gedrückt
+    WartenAufTaste --> Leerlauf: Stop gedrückt
+
+    FalscheFarbe --> WartenAufTaste: LED fährt zum Tier → „Bäh"-Ton → LED fährt zurück → nochmal versuchen
+
+    RichtigeFarbe --> TierZeigen: LED fährt zum Tier → „Danke"-Ton → Tier verschwindet → nächstes Tier
+```
+
+**Design-Entscheidungen.** Bewusst langsames Tempo (Pausen zwischen den Schritten), damit kleine Kinder nicht überfordert werden. Die Farbe wird unabhängig vom Tier zufällig gewählt – es geht ums Farbenzuordnen, nicht um Wissen über das Tier. Kein Zeitdruck und kein „Game Over": Bei falscher Farbe darf immer weiterprobiert werden.
+
+---
+
+## Voraussetzungen
+
+### Hardware (Stückliste)
+
+| Komponente | Modell / Typ | Anzahl | Hinweise |
+|---|---|---|---|
+| Mikrocontroller | Arduino Nano ESP32 | 1 | |
+| Display | OLED SH1106, 128×64, I2C | 1 | zeigt die Tiere |
+| LED-Streifen | NeoPixel / WS2812, 20 LEDs | 1 | „Futter"-Lichtanimation |
+| Pegelwandler | Level Shifter | 1 | für das LED-Datensignal (an D4 geschaltet) |
+| Soundmodul | DFPlayer Mini + microSD | 1 | spielt die Töne ab |
+| Lautsprecher | klein (z. B. 3 W) | 1 | |
+| Farbtasten | ST004 4-Position-Tastenmodul | 1 | rot / gelb / blau / grün |
+| Steuertasten | Button-Brick (einzeln) | 2 | Play und Stop |
+| Gehäuse | Sperrholz 3 mm, lasergeschnitten | – | zwei Gehäuse (siehe Aufbau) |
+| Kleinteile | Kabel, Lötmaterial / Steckverbinder | – | |
+
+**[TODO: Stückliste zusätzlich als `hardware/BOM.csv` ablegen]**
+
+### Software
+- **MicroPython** (Firmware für den Arduino Nano ESP32)
+- **Arduino MicroPython Installer** (zum Aufspielen der Firmware)
+- **VS Code** mit MicroPython-Erweiterung
+
+### Bibliotheken
+
+| Bibliothek | Zweck | Quelle / Version |
+|---|---|---|
+| `sh1106` | Ansteuerung des OLED-Displays | **[TODO: Link / Version]** |
+| `dfplayer` | Ansteuerung des DFPlayer Mini | **[TODO: Link / Version]** |
+| `neopixel` | LED-Streifen | in MicroPython enthalten |
+| `framebuf`, `machine`, `time`, `random` | Grafik, Pins, Zeit, Zufall | in MicroPython enthalten |
+
+---
+
+## Aufbau
+
+### Verkabelung
+
+**Pin-Belegung (Arduino Nano ESP32):**
+
+| Signal | Pin | Komponente |
+|---|---|---|
+| I2C SCL | D8 | OLED-Display |
+| I2C SDA | D9 | OLED-Display |
+| LED Daten | D5 | NeoPixel-Streifen |
+| LED Pegelwandler | D4 | Level Shifter |
+| UART TX | TX | DFPlayer |
+| UART RX | RX | DFPlayer |
+| Taste rot | D2 | ST004 |
+| Taste blau | D3 | ST004 |
+| Taste grün | D6 | ST004 |
+| Taste gelb | D7 | ST004 |
+| Taste Play | D10 | Button-Brick |
+| Taste Stop | D11 | Button-Brick |
+
+**[TODO: Verkabelungs-Diagramm als Bild in `hardware/wiring/` ablegen und hier einbinden]**
+
+### Gehäuse (lasergeschnitten)
+
+Statt 3D-Druck werden zwei Gehäuse aus **3 mm Sperrholz lasergeschnitten**: ein vorderes „Cockpit"-Gehäuse für die Tasten und ein hinteres Gehäuse für das Display. Die Rundungen entstehen über Kerf-Bending (Biegeschnitte). Die SVG-Schnittpläne liegen in `fabrication/`.
+
+**[TODO: Ordner `fabrication/` anlegen und die beiden SVG-Schnittpläne hineinlegen; Foto der zusammengebauten Gehäuse ergänzen]**
+
+### Zusammenbau
+
+**[TODO: Nummerierte Schritte mit Fotos der Zwischenstände – nach dem Zusammenbau am Dienstag]**
+
+### Code aufspielen
+
+1. MicroPython-Firmware mit dem Arduino MicroPython Installer auf den Nano ESP32 aufspielen.
+2. microSD-Karte mit den Tonspuren bespielen und in den DFPlayer stecken (Ordnerstruktur siehe Configuration).
+3. Die Code-Dateien (`display.py`, `led.py`, `sound.py`, `buttons.py`, `main.py` sowie die benötigten Bibliotheken) auf das Board kopieren.
+4. `main.py` startet beim Einschalten automatisch.
+
+### Configuration
+
+| Einstellung | Datei | Beschreibung |
+|---|---|---|
+| Taster-Polarität | `buttons.py` → `PRESSED` | `1`, wenn Druck = HIGH; sonst `0` |
+| Pin-Zuordnung | `buttons.py` | GPIO-Pins der sechs Taster |
+| Spiel-Tempo | `main.py` | Pausen (`sleep_ms`) zwischen den Schritten |
+| LED-Geschwindigkeit & Farben | `led.py` | `sleep_ms(150)` pro LED; Farbwerte |
+| Lautstärke | `sound.py` → `player.volume` | 0–100 % |
+| Tonspuren (SD-Karte) | DFPlayer | Ordner `01`: 001 rot, 002 blau, 003 grün, 004 gelb · Ordner `02`: 001 Danke, 002 Bäh |
+
+---
+
+## Code-Überblick
+
+```
+├── main.py       – Hauptspielablauf (Zustand, Runden, Tasten abfragen)
+├── display.py    – OLED-Display, Tier-Bitmaps, show_random_animal(), disappear()
+├── led.py        – NeoPixel-Animationen, to_animal()/back_animal(), Farb-Funktionen
+├── sound.py      – DFPlayer, play_sound_*()
+└── buttons.py    – Taster einlesen, *_pressed()
+```
+
+**Programmablauf.** `main.py` hält mit einer Variable fest, ob das Spiel läuft, und fragt in einer Dauerschleife die Tasten ab. Läuft das Spiel, wird ein Tier gezeigt, eine zufällige Wunschfarbe gewählt und angesagt, und dann auf die richtige Farbtaste gewartet. Jede Farbtaste löst die passende Lichtanimation und den passenden Ton aus; stimmt die Farbe, geht es zum nächsten Tier.
+
+**Die Module im Einzelnen:**
+- **`display.py`** – enthält die vier Tiere als Bitmaps und zeichnet sie über `framebuf` (MONO_HLSB) auf das SH1106-OLED. `show_random_animal()` zeigt ein zufälliges Tier (nie zweimal dasselbe hintereinander), `disappear()` löscht den Bildschirm.
+- **`led.py`** – steuert den NeoPixel-Streifen LED für LED an. `to_animal(color)` lässt das Licht zum Tier laufen, `back_animal(color)` wieder zurück; dazu je eine Funktion pro Farbe.
+- **`sound.py`** – spielt über den DFPlayer die Tonspuren (Farbwünsche, „Danke", „Bäh").
+- **`buttons.py`** – liest die sechs Taster über einfache `*_pressed()`-Funktionen aus.
+
+**[TODO (optional): Auf besonders interessante Code-Stellen verweisen, mit Link auf die konkreten Zeilen]**
+
+---
+
+## Credits & Lizenz
+
+- **Bibliotheken:** `sh1106`, `dfplayer` **[TODO: Autoren / Links ergänzen]**
+- **Tiergrafiken:** **[TODO: Quelle bzw. Erstellung der Bitmaps angeben]**
+- **Töne:** **[TODO: Quelle der Tonspuren angeben]**
+- **Lizenz:** MIT (siehe `LICENSE`)
+
+---
+
+## Feedback und Fragen
+
+Interesse an diesem Projekt oder möchtest du dein eigenes bauen? Eröffne ein [Issue](../../issues) oder nimm Kontakt auf: giulia.breda@ost.ch / elias.benz@ost.ch
