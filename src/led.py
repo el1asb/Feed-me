@@ -24,6 +24,8 @@ def back_animal(color):
         pixels[index] = color
         pixels.write()
         sleep_ms(150)
+        pixels[index] = (0, 0, 0)
+        pixels.write()
 
 def red_light_to():
     to_animal(red)

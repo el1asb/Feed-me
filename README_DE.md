@@ -6,10 +6,10 @@ Ein physisches Lernspiel für Vorschulkinder: Ein Tier erscheint auf dem Bildsch
 
 ▶️ **[Demo-Video ansehen](docs/assets/video/demo.mp4)**
 
-**Team:** [Giulia Breda](https://github.com/username), [Elias Benz](https://github.com/el1asb)  
+**Team:** [Giulia Breda](https://github.com/giuliaaa11), [Elias Benz](https://github.com/el1asb)  
 **Kurs:** Physical Computing, OST – Herbstsemester 2026
 
-[English version](README.md)
+[English README version](README.md)
 
 ---
 

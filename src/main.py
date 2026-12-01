@@ -1,12 +1,11 @@
 from display import show_random_animal, disappear
 from led import red_light_to, red_light_back, blue_light_to, blue_light_back, green_light_to, green_light_back, yellow_light_to, yellow_light_back
 from sound import play_sound_red, play_sound_blue, play_sound_green, play_sound_yellow, play_sound_thanks, play_sound_bah
-from buttons import play_pressed, stop_pressed, red_pressed, blue_pressed, green_pressed, yellow_pressed
+from buttons import update_all, play_pressed, stop_pressed, red_pressed, blue_pressed, green_pressed, yellow_pressed
 from time import sleep_ms
 import random
 
 game_running = False
-disappear()
 
 def say_color(color):
     if color == "red":
@@ -20,23 +19,26 @@ def say_color(color):
 
 while True:
     if not game_running:
+        update_all()
         if play_pressed():
             game_running = True
             sleep_ms(500)
         else:
             sleep_ms(50)
-            continue      
+            continue
 
     show_random_animal()
     sleep_ms(2000)
 
     wanted_color = random.choice(["red", "blue", "green", "yellow"])
 
+    print("Wanted color:", wanted_color)
     say_color(wanted_color)
     sleep_ms(500)
 
     correct = False
     while not correct:
+        update_all()
 
         if stop_pressed():
             game_running = False
@@ -47,7 +49,7 @@ while True:
             red_light_to()              
             if wanted_color == "red":
                 play_sound_thanks()
-                richtig = True
+                correct = True
             else:
                 play_sound_bah()      
                 red_light_back()  
@@ -56,7 +58,7 @@ while True:
             blue_light_to()
             if wanted_color == "blue":
                 play_sound_thanks()
-                richtig = True
+                correct = True
             else:
                 play_sound_bah()
                 blue_light_back()
@@ -65,7 +67,7 @@ while True:
             green_light_to()
             if wanted_color == "green":
                 play_sound_thanks()
-                richtig = True
+                correct = True
             else:
                 play_sound_bah()
                 green_light_back()
@@ -74,7 +76,7 @@ while True:
             yellow_light_to()
             if wanted_color == "yellow":
                 play_sound_thanks()
-                richtig = True
+                correct = True
             else:
                 play_sound_bah()
                 yellow_light_back()

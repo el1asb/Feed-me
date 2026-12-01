@@ -12,7 +12,7 @@
 **Team:** [Giulia Breda](https://github.com/username), [Elias Benz](https://github.com/el1asb)  
 **Course:** Physical Computing, OST – autumn term, 2026
 
-[Deutsche Version](README_DE.md)
+[Deutsche README Version](README_DE.md)
 
 ---
 

@@ -2,6 +2,7 @@ import sh1106
 from machine import Pin, I2C
 import framebuf
 import random
+import time
 
 width = 128
 high  = 64
