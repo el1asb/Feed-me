@@ -2,9 +2,9 @@
 
 Ein physisches Lernspiel für Vorschulkinder: Ein Tier erscheint auf dem Bildschirm und wünscht sich Futter in einer bestimmten Farbe. Das Kind drückt die passende farbige Taste – eine Lichterkette trägt die „Futter-Farbe" sichtbar zum Tier, und das Tier bedankt sich (oder sagt „Bäh", wenn es die falsche Farbe war).
 
-![Fertiges Gerät](docs/assets/images/hero.jpg)
+![Die vier Tiere im Spiel](docs/assets/images/animals.jpg)
 
-▶️ **[Demo-Video ansehen](docs/assets/video/demo.mp4)**
+▶️ **Demo-Video:** folgt (wird nächste Woche gedreht)
 
 **Team:** [Giulia Breda](https://github.com/giuliaaa11), [Elias Benz](https://github.com/el1asb)  
 **Kurs:** Physical Computing, OST – Herbstsemester 2026
@@ -27,13 +27,11 @@ Ein physisches Lernspiel für Vorschulkinder: Ein Tier erscheint auf dem Bildsch
 
 ## Konzept
 
-**Die Idee.** „Feed me!" ist ein kleines Spiel, bei dem Kinder Tiere mit der richtigen Farbe füttern. Auf einem kleinen Bildschirm erscheint ein Tier (Elefant, Giraffe, Tiger oder Zebra) und wünscht sich per Ton Futter in einer zufälligen Farbe. Das Kind ordnet die Farbe zu, indem es die passende von vier farbigen Tasten drückt. Eine Lichterkette trägt die gewählte Farbe sichtbar zum Tier. Stimmt die Farbe, bedankt sich das Tier und verschwindet, und das nächste Tier kommt. Ist sie falsch, gibt es ein „Bäh" und das Kind darf es nochmal versuchen.
+**Die Idee.** „Feed me!" ist ein kleines Spiel, bei dem Kinder Tiere mit der richtigen Farbe füttern. Auf einem kleinen Bildschirm erscheint ein Tier (Elefant, Giraffe, Löwe oder Zebra) und wünscht sich per Ton Futter in einer zufälligen Farbe. Das Kind ordnet die Farbe zu, indem es die passende von vier farbigen Tasten drückt. Eine Lichterkette trägt die gewählte Farbe sichtbar zum Tier. Stimmt die Farbe, bedankt sich das Tier und verschwindet, und das nächste Tier kommt. Ist sie falsch, gibt es ein „Bäh" und das Kind darf es nochmal versuchen.
 
 **Zielgruppe.** Vorschulkinder (ca. 3–6 Jahre), die Farben kennenlernen und zuordnen. Das Tempo ist bewusst langsam und ruhig gehalten, damit kleine Kinder ohne Stress mitkommen.
 
 **Warum physisch statt App?** Grosse, bunte Tasten zum Drücken und eine sichtbare Lichtbewegung sprechen kleine Kinder viel direkter an als ein Touchscreen. Greifen und Drücken statt Wischen, echte Knöpfe statt Glasfläche, und mehrere Kinder können gemeinsam davorstehen. Es gibt keinen Bildschirm-Stress – das Objekt lädt zum Ausprobieren ein.
-
-**[TODO (optional): Konzept-Skizze einfügen]**
 
 ---
 
@@ -56,13 +54,11 @@ Ein physisches Lernspiel für Vorschulkinder: Ein Tier erscheint auf dem Bildsch
 | Aktion des Kindes | Komponente (Eingabe) | Reaktion des Systems (Ausgabe) |
 |---|---|---|
 | **Play** drücken | Taster (Button-Brick) | Spiel startet, erstes Tier erscheint |
-| **Farbtaste** rot / blau / grün / gelb | ST004 4-Tasten-Modul | Lichterkette trägt die Farbe zum Tier; **richtig →** „Danke"-Ton, Tier verschwindet; **falsch →** „Bäh"-Ton |
+| **Farbtaste** rot / blau / grün / gelb | 4-Tasten-Farbmodul | Lichterkette trägt die Farbe zum Tier; **richtig →** „Danke"-Ton, Tier verschwindet; **falsch →** „Bäh"-Ton |
 | **Stop** drücken | Taster (Button-Brick) | Tier verschwindet, Spiel pausiert |
 | *(Ausgabe)* Tier anzeigen | OLED-Display | zeigt ein zufälliges Tier |
 | *(Ausgabe)* Futter-Farbe | NeoPixel-Streifen (20 LEDs) | Lichtanimation zum bzw. vom Tier |
 | *(Ausgabe)* Rückmeldung | DFPlayer + Lautsprecher | Farbwunsch, „Danke", „Bäh" |
-
-**[TODO: Kurze GIFs der wichtigsten Interaktionen einfügen – nach dem Zusammenbau]**
 
 ### Zustandsdiagramm
 
@@ -95,17 +91,20 @@ stateDiagram-v2
 | Komponente | Modell / Typ | Anzahl | Hinweise |
 |---|---|---|---|
 | Mikrocontroller | Arduino Nano ESP32 | 1 | |
+| Breakout-Shield | Terminal-/Erweiterungs-Shield für Nano ESP32 | 1 | Nano steckt darauf; Schraubklemmen + JST-Anschlüsse |
 | Display | OLED SH1106, 128×64, I2C | 1 | zeigt die Tiere |
 | LED-Streifen | NeoPixel / WS2812, 20 LEDs | 1 | „Futter"-Lichtanimation |
 | Pegelwandler | Level Shifter | 1 | für das LED-Datensignal (an D4 geschaltet) |
 | Soundmodul | DFPlayer Mini + microSD | 1 | spielt die Töne ab |
-| Lautsprecher | klein (z. B. 3 W) | 1 | |
-| Farbtasten | ST004 4-Position-Tastenmodul | 1 | rot / gelb / blau / grün |
-| Steuertasten | Button-Brick (einzeln) | 2 | Play und Stop |
-| Gehäuse | Sperrholz 3 mm, lasergeschnitten | – | zwei Gehäuse (siehe Aufbau) |
-| Kleinteile | Kabel, Lötmaterial / Steckverbinder | – | |
+| Lautsprecher | klein (z. B. 3 W) | 1 | an SPK_1 / SPK_2 des DFPlayer |
+| Farbtasten | 4-Tasten-Farbmodul | 1 | rot / gelb / blau / grün |
+| Steuertasten | Button-Brick (Button Switch, einzeln) | 2 | Play und Stop |
+| Gehäuse | Sperrholz 3 mm, lasergeschnitten | 2 | vorderes + hinteres Gehäuse (siehe Aufbau) |
+| Gummischlauch | flexibler Schlauch | 1 | verbindet die beiden Holzgehäuse, führt LED-Streifen + Kabel |
+| Stromversorgung | Powerbank (USB-C) | 1 | für den Betrieb ohne PC |
+| Kleinteile | Kabel, Jumperkabel, Lötmaterial / Steckverbinder | – | |
 
-**[TODO: Stückliste zusätzlich als `hardware/BOM.csv` ablegen]**
+Die Stückliste liegt auch als [`hardware/BOM.csv`](hardware/BOM.csv).
 
 ### Software
 - **MicroPython** (Firmware für den Arduino Nano ESP32)
@@ -116,8 +115,9 @@ stateDiagram-v2
 
 | Bibliothek | Zweck | Quelle / Version |
 |---|---|---|
-| `sh1106` | Ansteuerung des OLED-Displays | **[TODO: Link / Version]** |
-| `dfplayer` | Ansteuerung des DFPlayer Mini | **[TODO: Link / Version]** |
+| `mp_button` | Entprellte Taster-Abfrage | [ubidefeo/MicroPython-Button](https://github.com/ubidefeo/MicroPython-Button) (über den Kurs) |
+| `sh1106` | Ansteuerung des OLED-Displays | [robert-hh/SH1106](https://github.com/robert-hh/SH1106) |
+| `dfplayer` | Ansteuerung des DFPlayer Mini | [sebromero/micropython-dfplayer](https://github.com/sebromero/micropython-dfplayer) (OST-Kurs) |
 | `neopixel` | LED-Streifen | in MicroPython enthalten |
 | `framebuf`, `machine`, `time`, `random` | Grafik, Pins, Zeit, Zufall | in MicroPython enthalten |
 
@@ -137,39 +137,44 @@ stateDiagram-v2
 | LED Pegelwandler | D4 | Level Shifter |
 | UART TX | TX | DFPlayer |
 | UART RX | RX | DFPlayer |
-| Taste rot | D2 | ST004 |
-| Taste blau | D3 | ST004 |
-| Taste grün | D6 | ST004 |
-| Taste gelb | D7 | ST004 |
-| Taste Play | D10 | Button-Brick |
-| Taste Stop | D11 | Button-Brick |
+| Taste rot | D11 | Farbmodul |
+| Taste blau | D10 | Farbmodul |
+| Taste grün | D12 | Farbmodul |
+| Taste gelb | D7 | Farbmodul |
+| Taste Play | A1 | Button-Brick |
+| Taste Stop | A2 | Button-Brick |
 
-**[TODO: Verkabelungs-Diagramm als Bild in `hardware/wiring/` ablegen und hier einbinden]**
+**DFPlayer-Verkabelung** (Kabel am DFPlayer, Kerbe nach oben): Rot → VCC, Weiss → RX, Gelb → TX, Schwarz → GND; Lautsprecher Rot → SPK_1, Schwarz → SPK_2.
+
+**NeoPixel-Streifen:** +5 V, Din (über den Pegelwandler an D5), GND.
+
+*(Ein Verkabelungs-Diagramm als Bild kann später in `hardware/wiring/` ergänzt werden.)*
 
 ### Gehäuse (lasergeschnitten)
 
-Statt 3D-Druck werden zwei Gehäuse aus **3 mm Sperrholz lasergeschnitten**: ein vorderes „Cockpit"-Gehäuse für die Tasten und ein hinteres Gehäuse für das Display. Die Rundungen entstehen über Kerf-Bending (Biegeschnitte). Die SVG-Schnittpläne liegen in `fabrication/`.
+Statt 3D-Druck werden zwei Gehäuse aus **3 mm Sperrholz lasergeschnitten**: ein vorderes „Cockpit"-Gehäuse für die Tasten und ein hinteres Gehäuse für das Display. Die Rundungen entstehen über Kerf-Bending (Biegeschnitte). Die Laser-Vorlage liegt in [`fabrication/`](fabrication/) (`Feed_me_Laser_Layout.ai`, `.pdf`, `.jpg`).
 
-**[TODO: Ordner `fabrication/` anlegen und die beiden SVG-Schnittpläne hineinlegen; Foto der zusammengebauten Gehäuse ergänzen]**
+Die beiden Gehäuse sind mit einem **Gummischlauch** verbunden, der den LED-Streifen und die Kabel zwischen den Kästen führt.
 
 ### Zusammenbau
 
-**[TODO: Nummerierte Schritte mit Fotos der Zwischenstände – nach dem Zusammenbau am Dienstag]**
+Der Zusammenbau wird in der Präsentation gezeigt.
 
 ### Code aufspielen
 
 1. MicroPython-Firmware mit dem Arduino MicroPython Installer auf den Nano ESP32 aufspielen.
 2. microSD-Karte mit den Tonspuren bespielen und in den DFPlayer stecken (Ordnerstruktur siehe Configuration).
-3. Die Code-Dateien (`display.py`, `led.py`, `sound.py`, `buttons.py`, `main.py` sowie die benötigten Bibliotheken) auf das Board kopieren.
-4. `main.py` startet beim Einschalten automatisch.
+3. Die Module `display.py`, `led.py`, `sound.py`, `buttons.py` sowie die Bibliotheken `mp_button`, `sh1106`, `dfplayer` ins Wurzelverzeichnis des Boards kopieren. (Die `dfplayer`-Library lässt sich auch per `mpremote mip install github:sebromero/micropython-dfplayer` installieren.)
+4. Den Hauptablauf als `main.py` auf das Board kopieren – diese Datei startet beim Einschalten automatisch.
+5. Betrieb ohne PC: Das Board per USB-C an eine Powerbank anschließen – das Spiel läuft dann selbstständig.
 
 ### Configuration
 
 | Einstellung | Datei | Beschreibung |
 |---|---|---|
-| Taster-Polarität | `buttons.py` → `PRESSED` | `1`, wenn Druck = HIGH; sonst `0` |
+| Taster-Polarität | `buttons.py` → `rest_state` | `True`, wenn Druck = LOW (Pull-Up); sonst `False` |
 | Pin-Zuordnung | `buttons.py` | GPIO-Pins der sechs Taster |
-| Spiel-Tempo | `main.py` | Pausen (`sleep_ms`) zwischen den Schritten |
+| Spiel-Tempo | `boot.py` | Pausen (`sleep_ms`) zwischen den Schritten |
 | LED-Geschwindigkeit & Farben | `led.py` | `sleep_ms(150)` pro LED; Farbwerte |
 | Lautstärke | `sound.py` → `player.volume` | 0–100 % |
 | Tonspuren (SD-Karte) | DFPlayer | Ordner `01`: 001 rot, 002 blau, 003 grün, 004 gelb · Ordner `02`: 001 Danke, 002 Bäh |
@@ -179,31 +184,29 @@ Statt 3D-Druck werden zwei Gehäuse aus **3 mm Sperrholz lasergeschnitten**: ein
 ## Code-Überblick
 
 ```
-├── main.py       – Hauptspielablauf (Zustand, Runden, Tasten abfragen)
+├── boot.py       – Hauptspielablauf (Zustand, Runden, Tasten abfragen) – auf dem Board als main.py
 ├── display.py    – OLED-Display, Tier-Bitmaps, show_random_animal(), disappear()
 ├── led.py        – NeoPixel-Animationen, to_animal()/back_animal(), Farb-Funktionen
 ├── sound.py      – DFPlayer, play_sound_*()
-└── buttons.py    – Taster einlesen, *_pressed()
+└── buttons.py    – Taster über die mp_button-Library, *_pressed()
 ```
 
-**Programmablauf.** `main.py` hält mit einer Variable fest, ob das Spiel läuft, und fragt in einer Dauerschleife die Tasten ab. Läuft das Spiel, wird ein Tier gezeigt, eine zufällige Wunschfarbe gewählt und angesagt, und dann auf die richtige Farbtaste gewartet. Jede Farbtaste löst die passende Lichtanimation und den passenden Ton aus; stimmt die Farbe, geht es zum nächsten Tier.
+**Programmablauf.** Der Hauptablauf (`boot.py`) hält mit einer Variable fest, ob das Spiel läuft, und fragt in einer Dauerschleife die Tasten ab. Läuft das Spiel, wird ein Tier gezeigt, eine zufällige Wunschfarbe gewählt und angesagt, und dann auf die richtige Farbtaste gewartet. Jede Farbtaste löst die passende Lichtanimation und den passenden Ton aus; stimmt die Farbe, geht es zum nächsten Tier.
 
 **Die Module im Einzelnen:**
-- **`display.py`** – enthält die vier Tiere als Bitmaps und zeichnet sie über `framebuf` (MONO_HLSB) auf das SH1106-OLED. `show_random_animal()` zeigt ein zufälliges Tier (nie zweimal dasselbe hintereinander), `disappear()` löscht den Bildschirm.
+- **`display.py`** – enthält die vier Tiere als Bitmaps und zeichnet sie über `framebuf` (MONO_HLSB) auf das SH1106-OLED. `show_random_animal()` zeigt ein zufälliges Tier (nie zweimal dasselbe hintereinander), `disappear()` löscht den Bildschirm. Die Bitmaps wurden mit [image2cpp](https://javl.github.io/image2cpp/) erzeugt.
 - **`led.py`** – steuert den NeoPixel-Streifen LED für LED an. `to_animal(color)` lässt das Licht zum Tier laufen, `back_animal(color)` wieder zurück; dazu je eine Funktion pro Farbe.
 - **`sound.py`** – spielt über den DFPlayer die Tonspuren (Farbwünsche, „Danke", „Bäh").
-- **`buttons.py`** – liest die sechs Taster über einfache `*_pressed()`-Funktionen aus.
-
-**[TODO (optional): Auf besonders interessante Code-Stellen verweisen, mit Link auf die konkreten Zeilen]**
+- **`buttons.py`** – liest die sechs Taster über die `mp_button`-Library (entprellt). `update_all()` aktualisiert alle Taster, `*_pressed()` meldet einen frischen Druck (genau einmal pro Druck).
 
 ---
 
 ## Credits & Lizenz
 
-- **Bibliotheken:** `sh1106`, `dfplayer` **[TODO: Autoren / Links ergänzen]**
-- **Tiergrafiken:** **[TODO: Quelle bzw. Erstellung der Bitmaps angeben]**
-- **Töne:** **[TODO: Quelle der Tonspuren angeben]**
-- **Lizenz:** MIT (siehe `LICENSE`)
+- **Bibliotheken:** [`mp_button`](https://github.com/ubidefeo/MicroPython-Button) (ubidefeo), [`sh1106`](https://github.com/robert-hh/SH1106) (robert-hh), [`dfplayer`](https://github.com/sebromero/micropython-dfplayer) (S. Romero, OST-Kurs)
+- **Tiergrafiken:** mit Google KI (Gemini) erzeugt, abgelegt unter `docs/assets/images/animals.jpg`
+- **Töne:** mit Adobe Firefly (KI) erzeugt
+- **Lizenz:** MIT (siehe `LICENSE.txt`)
 
 ---
 

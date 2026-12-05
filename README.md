@@ -1,280 +1,214 @@
 # Feed me! 🐘🎨
 
-<!-- One or two sentences: what is it, who is it for, why is it fun/useful?
-     Then a hero image or GIF of the finished project. -->
+A physical learning game for preschoolers: an animal appears on the screen and asks for food of a certain colour. The child presses the matching coloured button – a light strip visibly carries the "food colour" to the animal, and the animal says thank you (or "Yuck" if it was the wrong colour).
 
-[Project Name] is a [party game / interactive installation / tool / …] for [number] players that [what it does in one sentence]. It was built as part of the *Physical Computing* module at OST.
+![The four animals in the game](docs/assets/images/animals.jpg)
 
-![Finished project](docs/assets/images/hero.jpg)
+▶️ **Demo video:** coming soon (will be filmed next week)
 
-▶️ **[Watch the demo video](docs/assets/video/demo.mp4)**
+**Team:** [Giulia Breda](https://github.com/giuliaaa11), [Elias Benz](https://github.com/el1asb)  
+**Course:** Physical Computing, OST – Autumn semester 2026
 
-**Team:** [Giulia Breda](https://github.com/username), [Elias Benz](https://github.com/el1asb)  
-**Course:** Physical Computing, OST – autumn term, 2026
-
-[Deutsche README Version](README_DE.md)
+[Deutsche Version](README_DE.md)
 
 ---
 
 ## Table of Contents
-
-1. [Concept](#concept)
-2. [How to Play / How to Use](#how-to-play--how-to-use)
-3. [Key Interactions](#key-interactions)
-4. [Requirements](#requirements)
-5. [How to Build](#how-to-build)
-6. [Code Overview](#code-overview)
-7. [Credits & License](#credits--license)
-8. [Feedback and Questions](#feedback-and-questions)
+- [Concept](#concept)
+- [How to Play](#how-to-play)
+- [Key Interactions](#key-interactions)
+- [Requirements](#requirements)
+- [Build](#build)
+- [Code Overview](#code-overview)
+- [Credits & License](#credits--license)
+- [Feedback and Questions](#feedback-and-questions)
 
 ---
 
 ## Concept
 
-<!-- Explain the IDEA, not the technology.
-     - What problem, experience or feeling are you designing for?
-     - Where did the idea come from? (Inspiration, references, existing games)
-     - Who is the target audience and in which context is it used?
-     - What makes it "physical"? Why is it better as an object than an app? -->
+**The idea.** "Feed me!" is a small game in which children feed animals with the right colour. On a small screen an animal appears (elephant, giraffe, lion or zebra) and asks, via sound, for food in a random colour. The child matches the colour by pressing the right one of four coloured buttons. A light strip visibly carries the chosen colour to the animal. If the colour is correct, the animal says thank you and disappears, and the next animal comes. If it is wrong, there is a "Yuck" and the child may try again.
 
-**Brief:** [The one-sentence brief you worked from, e.g. "Invent a game or redesign an existing one by developing an interaction that goes beyond the screen."]
+**Target audience.** Preschoolers (approx. 3–6 years) who are learning and matching colours. The pace is deliberately slow and calm so that small children can follow along without stress.
 
-**Idea:** [Describe the core idea in a short paragraph.]
-
-**Inspiration:** [What inspired you – a board game, a toy, an everyday annoyance, …]
-
-**Target audience & context:** [Who uses it, where, and for how long?]
-
-**Motivation:** [Why did you want to build this? What did you want to explore?]
-
-**Goal of the user/player:** [What is the user trying to achieve? How do you win/finish?]
-
-<!-- Optional: early sketches or a concept drawing help a lot. -->
-![Concept sketch](docs/assets/images/concept-sketch.jpg)
+**Why physical instead of an app?** Big, colourful buttons to press and a visible light movement speak to small children far more directly than a touchscreen. Grabbing and pressing instead of swiping, real buttons instead of a glass surface, and several children can stand in front of it together. There is no screen stress – the object invites you to try things out.
 
 ---
 
-## How to Play / How to Use
+## How to Play
 
-<!-- Step-by-step from the user's perspective, from switching it on to the end.
-     Write it so that someone who has never seen the project can use it. -->
-
-1. **Start:** [e.g. Plug in the USB power bank. The display shows "Press START".]
-2. **Countdown:** [e.g. Press the green button – a 3-2-1 countdown plays on the buzzer.]
-3. **Play:** [Describe the main loop / what the player does.]
-4. **Feedback:** [How does the device show progress, warnings, score? (LEDs, sounds, display)]
-5. **End:** [How does a round end? How is the result shown?]
-6. **Reset:** [How do you start a new round?]
+1. **Turn on the device.** The screen is blank, the game waits.
+2. **Press Play.** After a short (child-friendly) pause the game starts.
+3. **An animal appears.** A random animal is shown and stays for a moment so the child can take it in (never the same animal twice in a row).
+4. **Colour request.** The animal says, via sound, which colour of food it wants.
+5. **The child presses a colour button:**
+   - **Wrong colour:** the light travels to the animal in that colour, a "Yuck" sounds, the light travels back – the child may try again.
+   - **Right colour:** the light travels to the animal, the animal says "Thank you" and disappears.
+6. **The next animal** appears, and it continues from step 4.
+7. **Stop** can be pressed at any time: the animal disappears and the game pauses until Play is pressed again.
 
 ---
 
 ## Key Interactions
 
-<!-- This is the heart of a physical computing project: the mapping between
-     what the HUMAN does (input) and what the OBJECT does (output).
-     List every interaction. Add a short GIF/photo for the most important ones. -->
+| What the child does | Component (input) | System response (output) |
+|---|---|---|
+| Press **Play** | Button (button brick) | Game starts, first animal appears |
+| **Colour button** red / blue / green / yellow | 4-button colour module | Light strip carries the colour to the animal; **correct →** "Thank you" sound, animal disappears; **wrong →** "Yuck" sound |
+| Press **Stop** | Button (button brick) | Animal disappears, game pauses |
+| *(output)* show animal | OLED display | shows a random animal |
+| *(output)* food colour | NeoPixel strip (20 LEDs) | light animation to / from the animal |
+| *(output)* feedback | DFPlayer + speaker | colour request, "Thank you", "Yuck" |
 
-| # | User action (input) | Sensor / component | System response (output) |
-|---|---------------------|--------------------|--------------------------|
-| 1 | [Presses the big red button] | [Arcade button on GPIO 5] | [LED ring turns red, buzzer beeps] |
-| 2 | [Tilts the device] | [Modulino Movement (IMU)] | [Ball on the LED matrix rolls in that direction] |
-| 3 | [Holds hand over the box] | [Distance sensor] | [Melody gets faster the closer the hand is] |
-| 4 | [ … ] | [ … ] | [ … ] |
-
-<!-- Show the most important interactions as short GIFs (2–5 s each), one per gesture. -->
-
-| Push it | Twist it | Shake it |
-|---------|----------|----------|
-| ![push](docs/assets/images/interaction-push.gif) | ![twist](docs/assets/images/interaction-twist.gif) | ![shake](docs/assets/images/interaction-shake.gif) |
-
-<!-- Optional but recommended: a state diagram of your program.
-     GitHub renders Mermaid diagrams directly – edit the one below. -->
+### State diagram
 
 ```mermaid
 stateDiagram-v2
     [*] --> Idle
-    Idle --> Countdown: Start button pressed
-    Countdown --> Playing: 3-2-1 finished
-    Playing --> Playing: Correct input / +1 point
-    Playing --> GameOver: Timer runs out
-    GameOver --> Idle: Reset button pressed
+
+    Idle --> ShowAnimal: Play pressed (short pause)
+
+    ShowAnimal --> AskColour: show random animal + pause to take it in
+    AskColour --> WaitForButton: pick random colour + announce by sound
+
+    WaitForButton --> WrongColour: wrong colour button pressed
+    WaitForButton --> RightColour: correct colour button pressed
+    WaitForButton --> Idle: Stop pressed
+
+    WrongColour --> WaitForButton: LED travels to animal → "Yuck" sound → LED travels back → try again
+
+    RightColour --> ShowAnimal: LED travels to animal → "Thank you" sound → animal disappears → next animal
 ```
 
-**Design decisions:** [Why did you choose these inputs/outputs? What did you try that didn't work for users? What feedback (sound, light, haptics) makes the interaction feel clear?]
-
-<!-- Project-specific content: if your project has content beyond the hardware
-     (word lists, quiz questions, songs/melodies, levels, card decks…), add a
-     section here explaining where it lives and how to change or extend it. -->
+**Design decisions.** Deliberately slow pace (pauses between the steps) so small children are not overwhelmed. The colour is chosen at random, independently of the animal – it is about matching colours, not knowledge about the animal. No time pressure and no "game over": on a wrong colour you can always keep trying.
 
 ---
 
 ## Requirements
 
-### Hardware
+### Hardware (bill of materials)
 
-<!-- Full bill of materials. Be specific (exact model, not just "a sensor"),
-     add a link where to buy it. A copy is in hardware/BOM.csv. -->
+| Component | Model / Type | Qty | Notes |
+|---|---|---|---|
+| Microcontroller | Arduino Nano ESP32 | 1 | |
+| Breakout shield | Terminal / expansion shield for Nano ESP32 | 1 | Nano plugs onto it; screw terminals + JST connectors |
+| Display | OLED SH1106, 128×64, I2C | 1 | shows the animals |
+| LED strip | NeoPixel / WS2812, 20 LEDs | 1 | "food" light animation |
+| Level shifter | Level shifter | 1 | for the LED data signal (driven from D4) |
+| Sound module | DFPlayer Mini + microSD | 1 | plays the sounds |
+| Speaker | small (e.g. 3 W) | 1 | to SPK_1 / SPK_2 of the DFPlayer |
+| Colour buttons | 4-button colour module | 1 | red / yellow / blue / green |
+| Control buttons | Button brick (Button Switch, single) | 2 | Play and Stop |
+| Housing | 3 mm plywood, laser-cut | 2 | front + rear housing (see Build) |
+| Rubber tube | flexible tube | 1 | connects the two wooden housings, routes LED strip + cables |
+| Power | Power bank (USB-C) | 1 | for operation without a PC |
+| Small parts | cables, jumper wires, solder / connectors | – | |
 
-| Qty | Component | Notes / Link |
-|-----|-----------|--------------|
-| 1 | [Arduino Nano ESP32] | [link] |
-| 1 | [Arduino Modulino Buzzer] | Qwiic / I²C |
-| 2 | [Illuminated arcade button, 30 mm] | [link] |
-| 1 | [Grove LCD 16×2 (I²C)] | [link] |
-| 1 | [USB-C power bank, ≥ 1 A] | |
-| – | Jumper wires, Qwiic cables, screws (M3 × 10) | |
-| – | 3D-printed enclosure | see [3D-Printed Parts](#3d-printed-parts) |
+The bill of materials is also available as [`hardware/BOM.csv`](hardware/BOM.csv).
 
 ### Software
-
-- [MicroPython firmware for Arduino Nano ESP32 – version x.y](https://micropython.org/download/)
-- [Arduino MicroPython Installer](https://labs.arduino.cc/en/labs/micropython-installer) (to flash the firmware)
-- [Visual Studio Code](https://code.visualstudio.com/) with the [MicroPython for Arduino](https://github.com/ost-micropython-extension/micropython-for-arduino) extension (to upload code and install libraries)
+- **MicroPython** (firmware for the Arduino Nano ESP32)
+- **Arduino MicroPython Installer** (to flash the firmware)
+- **VS Code** with the MicroPython extension
 
 ### Libraries
 
-<!-- Every library your code imports that isn't built in. Say where to get it
-     and which version you used. If you copied it into src/lib, say so. -->
-
-| Library | Purpose | Source |
-|---------|---------|--------|
-| `modulino` | Buzzer / Modulino sensors | [arduino/arduino-modulino-mpy](https://github.com/arduino/arduino-modulino-mpy) |
-| `[lcd_i2c.py]` | LCD driver | included in `src/lib/` |
-| `network`, `machine`, `time` | WiFi, pins, timing | built into MicroPython |
+| Library | Purpose | Source / Version |
+|---|---|---|
+| `mp_button` | debounced button handling | [ubidefeo/MicroPython-Button](https://github.com/ubidefeo/MicroPython-Button) (via the course) |
+| `sh1106` | OLED display driver | [robert-hh/SH1106](https://github.com/robert-hh/SH1106) |
+| `dfplayer` | DFPlayer Mini driver | [sebromero/micropython-dfplayer](https://github.com/sebromero/micropython-dfplayer) (OST course) |
+| `neopixel` | LED strip | included in MicroPython |
+| `framebuf`, `machine`, `time`, `random` | graphics, pins, time, randomness | included in MicroPython |
 
 ---
 
-## How to Build
+## Build
 
-<!-- Imagine a classmate with your parts on the table. Guide them through
-     building it, in order, with photos. Number the steps. -->
+### Wiring
 
-### 1. Wiring
+**Pin assignment (Arduino Nano ESP32):**
 
-<!-- A wiring diagram is REQUIRED. Fritzing, Cirkit Designer, Wokwi, or a clean
-     hand drawing are all fine. Put the source file in hardware/wiring/.
-     Also add a pin table – it's the quickest reference. -->
+| Signal | Pin | Component |
+|---|---|---|
+| I2C SCL | D8 | OLED display |
+| I2C SDA | D9 | OLED display |
+| LED data | D5 | NeoPixel strip |
+| LED level shifter | D4 | Level shifter |
+| UART TX | TX | DFPlayer |
+| UART RX | RX | DFPlayer |
+| Button red | D11 | Colour module |
+| Button blue | D10 | Colour module |
+| Button green | D12 | Colour module |
+| Button yellow | D7 | Colour module |
+| Button Play | A1 | Button brick |
+| Button Stop | A2 | Button brick |
 
-![Wiring diagram](hardware/wiring/wiring-diagram.png)
+**DFPlayer wiring** (cable on the DFPlayer, notch up): Red → VCC, White → RX, Yellow → TX, Black → GND; speaker Red → SPK_1, Black → SPK_2.
 
-| Component | Component pin | Board pin |
-|-----------|---------------|-----------|
-| Green button | Signal | D2 |
-| Green button LED | + | D3 (via 220 Ω) |
-| LCD | SDA / SCL | A4 / A5 (I²C) |
-| Modulino Buzzer | Qwiic | Qwiic connector |
-| [ … ] | | |
+**NeoPixel strip:** +5 V, Din (via the level shifter to D5), GND.
 
-> ⚠️ [Any pitfalls: e.g. "The button uses the internal pull-up, so it reads 0 when pressed."]
+*(A wiring diagram image can be added later in `hardware/wiring/`.)*
 
-### 2. 3D-Printed Parts
+### Housing (laser-cut)
 
-<!-- If you 3D printed or laser cut ANYTHING, upload:
-     - the printable files (.stl / .3mf) in 3d-models/stl/
-     - the editable source (.f3d, .step, .blend, Tinkercad link, …) in 3d-models/source/
-     and list the print settings so others get the same result.
-     If you did not print anything, describe your enclosure instead and delete the table. -->
+Instead of 3D printing, two housings are laser-cut from **3 mm plywood**: a front "cockpit" housing for the buttons and a rear housing for the display. The curves are created with kerf bending. The laser template is in [`fabrication/`](fabrication/) (`Feed_me_Laser_Layout.ai`, `.pdf`, `.jpg`).
 
-| Part | File | Qty | Material | Layer height | Infill | Supports | Print time |
-|------|------|-----|----------|--------------|--------|----------|------------|
-| Case bottom | [`case_bottom.stl`](3d-models/stl/case_bottom.stl) | 1 | PLA | 0.2 mm | 15 % | No | ~3 h |
-| Case lid | [`case_lid.stl`](3d-models/stl/case_lid.stl) | 1 | PLA | 0.2 mm | 15 % | Yes | ~2 h |
-| Button holder | [`button_holder.stl`](3d-models/stl/button_holder.stl) | 2 | PETG | 0.2 mm | 20 % | No | ~20 min |
+The two housings are connected by a **rubber tube** that routes the LED strip and the cables between the boxes.
 
-**Source files:** [`3d-models/source/`](3d-models/source/) – [Fusion 360 / Tinkercad link / OnShape link]  
-**Printer used:** [e.g. Prusa MK4, Bambu Lab P1S]
+### Assembly
 
-![Render of the enclosure](docs/assets/images/enclosure-render.png)
+The assembly is shown in the presentation.
 
-### 3. Assembly
+### Uploading the code
 
-1. [Print all parts. Remove supports from the lid.]
-2. [Insert the arcade buttons into the lid and secure them with the nuts.]
-3. [Solder / connect the wires following the wiring diagram.]
-4. [Mount the board on the standoffs with M3 screws.]
-5. [Close the case.]
+1. Flash the MicroPython firmware onto the Nano ESP32 with the Arduino MicroPython Installer.
+2. Put the sound files on a microSD card and insert it into the DFPlayer (folder structure see Configuration).
+3. Copy the modules `display.py`, `led.py`, `sound.py`, `buttons.py` and the libraries `mp_button`, `sh1106`, `dfplayer` to the board's root directory. (The `dfplayer` library can also be installed with `mpremote mip install github:sebromero/micropython-dfplayer`.)
+4. Copy the main program to the board as `main.py` – this file starts automatically on power-up.
+5. Operation without a PC: connect the board to a power bank via USB-C – the game then runs on its own.
 
-<!-- Photos of intermediate steps are worth a lot here. -->
-| Step 2 | Step 3 | Step 5 |
-|--------|--------|--------|
-| ![](docs/assets/images/assembly-1.jpg) | ![](docs/assets/images/assembly-2.jpg) | ![](docs/assets/images/assembly-3.jpg) |
+### Configuration
 
-### 4. Uploading the Code
-
-<!-- Several boards (e.g. a controller + a receiver talking over ESP-NOW)?
-     Put each one's code in its own folder (src/controller/, src/receiver/),
-     write the upload steps per board, and say how to find/set MAC addresses. -->
-
-1. Flash MicroPython onto the board using the **Arduino MicroPython Installer** ([install guide](https://docs.arduino.cc/micropython/first-steps/install-guide/)).
-2. Open this repository in **VS Code** and connect the board via USB.
-3. Install the libraries in the extension's **Manage Libraries** view: search the Arduino package index (e.g. `modulino`), or install from GitHub by URL (e.g. `github:arduino/arduino-modulino-mpy`).
-4. Upload everything from [`src/`](src/) (including the `lib/` folder) to the board using the extension's **Board File System** view.
-5. *(Optional)* Copy `src/secrets_example.py` to `secrets.py`, enter your WiFi credentials and upload it too.
-6. Reset the board – `main.py` runs automatically.
-
-> 💡 While developing, use **Mount Folder** to make `src/` available on the board without uploading, and **Run current file** to test a script.
-
-### 5. Companion Software (optional)
-
-<!-- Does your project talk to a computer, web app, Processing sketch or phone?
-     Explain how to install and run it (commands, dependencies, versions), how it
-     connects to the board (Serial, WiFi, BLE, …), and put its code in /app.
-     Delete this section otherwise. -->
-
-[e.g. `cd app && npm install && npm run dev`, then connect the board via USB and click "Connect".]
-
-### 6. Configuration (optional)
-
-<!-- Anything a builder might want to change: pins, timings, difficulty,
-     WiFi, language, number of players… Point to the exact constants in the code. -->
-
-| Setting | File | Default | Description |
-|---------|------|---------|-------------|
-| `ROUND_TIME` | `src/config.py` | `60` | Length of a round in seconds |
-| `BUTTON_PIN` | `src/config.py` | `2` | GPIO of the start button |
+| Setting | File | Description |
+|---|---|---|
+| Button polarity | `buttons.py` → `rest_state` | `True` if press = LOW (pull-up); otherwise `False` |
+| Pin assignment | `buttons.py` | GPIO pins of the six buttons |
+| Game pace | `boot.py` | pauses (`sleep_ms`) between the steps |
+| LED speed & colours | `led.py` | `sleep_ms(150)` per LED; colour values |
+| Volume | `sound.py` → `player.volume` | 0–100 % |
+| Sound tracks (SD card) | DFPlayer | Folder `01`: 001 red, 002 blue, 003 green, 004 yellow · Folder `02`: 001 thank you, 002 yuck |
 
 ---
 
 ## Code Overview
 
-<!-- Help others understand (and modify) your code. Briefly describe each file
-     and the overall program flow.
-     Don't paste your whole program into the README – link to the files instead.
-     A short snippet (≤ 15 lines) to explain a tricky part is fine. -->
-
 ```
-src/
-├── main.py            # Entry point: setup + main loop / state machine
-├── config.py          # Pins and settings
-├── secrets_example.py # WiFi credentials template (copy to secrets.py)
-└── lib/               # Third-party / helper libraries
+├── boot.py       – main game loop (state, rounds, button polling) – on the board as main.py
+├── display.py    – OLED display, animal bitmaps, show_random_animal(), disappear()
+├── led.py        – NeoPixel animations, to_animal()/back_animal(), colour functions
+├── sound.py      – DFPlayer, play_sound_*()
+└── buttons.py    – buttons via the mp_button library, *_pressed()
 ```
 
-**Program flow:** [Describe in a few sentences: what happens on start-up, how the main loop works, how input is read (polling, interrupts, async), how states change.]
+**Program flow.** The main program (`boot.py`) keeps a variable for whether the game is running and polls the buttons in a continuous loop. When the game runs, an animal is shown, a random requested colour is chosen and announced, and then it waits for the correct colour button. Each colour button triggers the matching light animation and sound; if the colour is correct, it moves on to the next animal.
 
-### How it works
-
-<!-- Explain the role of each key component and how the parts talk to each other.
-     One short paragraph per component. -->
-
-- **[Modulino Movement]:** [Core input. A peak in acceleration is detected as a step; the tilt direction decides where the player moves.]
-- **[LED Matrix]:** [Shows the maze state. Also used for debugging.]
-- **[ESP-NOW link]:** [The controller sends `(row_change, col_change)`; the receiver answers with `"wall"`, `"ok"` or `"goal"`.]
-
-**Interesting parts:** [Highlight 1–2 pieces of code you're proud of or that were tricky, e.g. debouncing, non-blocking timers, ESP-NOW communication. Link to the line: `src/main.py#L42`.]
+**The modules in detail:**
+- **`display.py`** – holds the four animals as bitmaps and draws them via `framebuf` (MONO_HLSB) on the SH1106 OLED. `show_random_animal()` shows a random animal (never the same one twice in a row), `disappear()` clears the screen. The bitmaps were created with [image2cpp](https://javl.github.io/image2cpp/).
+- **`led.py`** – drives the NeoPixel strip LED by LED. `to_animal(color)` makes the light travel to the animal, `back_animal(color)` back again; plus one function per colour.
+- **`sound.py`** – plays the sound tracks via the DFPlayer (colour requests, "Thank you", "Yuck").
+- **`buttons.py`** – reads the six buttons via the `mp_button` library (debounced). `update_all()` refreshes all buttons, `*_pressed()` reports a fresh press (exactly once per press).
 
 ---
 
 ## Credits & License
 
-- [Library / tutorial / 3D model you reused – with link and author]
-- [Sound effects from … ]
-- Thanks to [ … ]
-
-This project is licensed under the [MIT License](LICENSE). <!-- or choose another: https://choosealicense.com -->
+- **Libraries:** [`mp_button`](https://github.com/ubidefeo/MicroPython-Button) (ubidefeo), [`sh1106`](https://github.com/robert-hh/SH1106) (robert-hh), [`dfplayer`](https://github.com/sebromero/micropython-dfplayer) (S. Romero, OST course)
+- **Animal graphics:** created with Google AI (Gemini), stored at `docs/assets/images/animals.jpg`
+- **Sounds:** created with Adobe Firefly (AI)
+- **License:** MIT (see `LICENSE.txt`)
 
 ---
-
 
 ## Feedback and Questions
 
