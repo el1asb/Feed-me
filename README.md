@@ -94,13 +94,13 @@ stateDiagram-v2
 | Breakout shield | Terminal / expansion shield for Nano ESP32 | 1 | Nano plugs onto it; screw terminals + JST connectors |
 | Display | OLED SH1106, 128×64, I2C | 1 | shows the animals |
 | LED strip | NeoPixel / WS2812, 20 LEDs | 1 | "food" light animation |
-| Level shifter | Level shifter | 1 | for the LED data signal (driven from D4) |
 | Sound module | DFPlayer Mini + microSD | 1 | plays the sounds |
 | Speaker | small (e.g. 3 W) | 1 | to SPK_1 / SPK_2 of the DFPlayer |
 | Colour buttons | 4-button colour module | 1 | red / yellow / blue / green |
 | Control buttons | Button brick (Button Switch, single) | 2 | Play and Stop |
 | Housing | 3 mm plywood, laser-cut | 2 | front + rear housing (see Build) |
 | Rubber tube | flexible tube | 1 | connects the two wooden housings, routes LED strip + cables |
+| Magnetic connectors | magnetic plug/socket pair | 2 | at both ends of the rubber tube (one in each housing), so the boxes can be plugged together |
 | Power | Power bank (USB-C) | 1 | for operation without a PC |
 | Small parts | cables, jumper wires, solder / connectors | – | |
 
@@ -134,7 +134,6 @@ The bill of materials is also available as [`hardware/BOM.csv`](hardware/BOM.csv
 | I2C SCL | D8 | OLED display |
 | I2C SDA | D9 | OLED display |
 | LED data | D5 | NeoPixel strip |
-| LED level shifter | D4 | Level shifter |
 | UART TX | TX | DFPlayer |
 | UART RX | RX | DFPlayer |
 | Button red | D11 | Colour module |
@@ -146,7 +145,7 @@ The bill of materials is also available as [`hardware/BOM.csv`](hardware/BOM.csv
 
 **DFPlayer wiring** (cable on the DFPlayer, notch up): Red → VCC, White → RX, Yellow → TX, Black → GND; speaker Red → SPK_1, Black → SPK_2.
 
-**NeoPixel strip:** +5 V, Din (via the level shifter to D5), GND.
+**NeoPixel strip:** +5 V, Din (to D5), GND.
 
 *(A wiring diagram image can be added later in `hardware/wiring/`.)*
 
@@ -154,7 +153,7 @@ The bill of materials is also available as [`hardware/BOM.csv`](hardware/BOM.csv
 
 Instead of 3D printing, two housings are laser-cut from **3 mm plywood**: a front "cockpit" housing for the buttons and a rear housing for the display. The curves are created with kerf bending. The laser template is in [`fabrication/`](fabrication/) (`Feed_me_Laser_Layout.ai`, `.pdf`, `.jpg`).
 
-The two housings are connected by a **rubber tube** that routes the LED strip and the cables between the boxes.
+The two housings are connected by a **rubber tube** that routes the LED strip and the cables between the boxes. At both ends of the tube – one in each housing – there are **magnetic connectors**, so the two boxes can be plugged together and separated easily.
 
 ### Assembly
 

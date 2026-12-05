@@ -94,13 +94,13 @@ stateDiagram-v2
 | Breakout-Shield | Terminal-/Erweiterungs-Shield für Nano ESP32 | 1 | Nano steckt darauf; Schraubklemmen + JST-Anschlüsse |
 | Display | OLED SH1106, 128×64, I2C | 1 | zeigt die Tiere |
 | LED-Streifen | NeoPixel / WS2812, 20 LEDs | 1 | „Futter"-Lichtanimation |
-| Pegelwandler | Level Shifter | 1 | für das LED-Datensignal (an D4 geschaltet) |
 | Soundmodul | DFPlayer Mini + microSD | 1 | spielt die Töne ab |
 | Lautsprecher | klein (z. B. 3 W) | 1 | an SPK_1 / SPK_2 des DFPlayer |
 | Farbtasten | 4-Tasten-Farbmodul | 1 | rot / gelb / blau / grün |
 | Steuertasten | Button-Brick (Button Switch, einzeln) | 2 | Play und Stop |
 | Gehäuse | Sperrholz 3 mm, lasergeschnitten | 2 | vorderes + hinteres Gehäuse (siehe Aufbau) |
 | Gummischlauch | flexibler Schlauch | 1 | verbindet die beiden Holzgehäuse, führt LED-Streifen + Kabel |
+| Magnetische Steckverbinder | Magnet-Stecker/Buchse-Paar | 2 | an beiden Enden des Gummischlauchs (je einer pro Gehäuse), damit die Kästen zusammengesteckt werden können |
 | Stromversorgung | Powerbank (USB-C) | 1 | für den Betrieb ohne PC |
 | Kleinteile | Kabel, Jumperkabel, Lötmaterial / Steckverbinder | – | |
 
@@ -134,7 +134,6 @@ Die Stückliste liegt auch als [`hardware/BOM.csv`](hardware/BOM.csv).
 | I2C SCL | D8 | OLED-Display |
 | I2C SDA | D9 | OLED-Display |
 | LED Daten | D5 | NeoPixel-Streifen |
-| LED Pegelwandler | D4 | Level Shifter |
 | UART TX | TX | DFPlayer |
 | UART RX | RX | DFPlayer |
 | Taste rot | D11 | Farbmodul |
@@ -146,7 +145,7 @@ Die Stückliste liegt auch als [`hardware/BOM.csv`](hardware/BOM.csv).
 
 **DFPlayer-Verkabelung** (Kabel am DFPlayer, Kerbe nach oben): Rot → VCC, Weiss → RX, Gelb → TX, Schwarz → GND; Lautsprecher Rot → SPK_1, Schwarz → SPK_2.
 
-**NeoPixel-Streifen:** +5 V, Din (über den Pegelwandler an D5), GND.
+**NeoPixel-Streifen:** +5 V, Din (an D5), GND.
 
 *(Ein Verkabelungs-Diagramm als Bild kann später in `hardware/wiring/` ergänzt werden.)*
 
@@ -154,7 +153,7 @@ Die Stückliste liegt auch als [`hardware/BOM.csv`](hardware/BOM.csv).
 
 Statt 3D-Druck werden zwei Gehäuse aus **3 mm Sperrholz lasergeschnitten**: ein vorderes „Cockpit"-Gehäuse für die Tasten und ein hinteres Gehäuse für das Display. Die Rundungen entstehen über Kerf-Bending (Biegeschnitte). Die Laser-Vorlage liegt in [`fabrication/`](fabrication/) (`Feed_me_Laser_Layout.ai`, `.pdf`, `.jpg`).
 
-Die beiden Gehäuse sind mit einem **Gummischlauch** verbunden, der den LED-Streifen und die Kabel zwischen den Kästen führt.
+Die beiden Gehäuse sind mit einem **Gummischlauch** verbunden, der den LED-Streifen und die Kabel zwischen den Kästen führt. An beiden Enden des Schlauchs – je einer pro Gehäuse – sitzen **magnetische Steckverbinder**, sodass sich die beiden Kästen einfach zusammenstecken und wieder trennen lassen.
 
 ### Zusammenbau
 
