@@ -147,7 +147,11 @@ Die Stückliste liegt auch als [`hardware/BOM.csv`](hardware/BOM.csv).
 
 **NeoPixel-Streifen:** +5 V, Din (an D5), GND.
 
-*(Ein Verkabelungs-Diagramm als Bild kann später in `hardware/wiring/` ergänzt werden.)*
+**Technischer Aufbau / Verkabelungs-Übersicht:**
+
+![Technischer Aufbau](hardware/wiring/technischer-aufbau.png)
+
+*(Platzhalter — die Folie „Technischer Aufbau" aus der Präsentation wird hier als `hardware/wiring/technischer-aufbau.png` ergänzt, sobald sie final ist.)*
 
 ### Gehäuse (lasergeschnitten)
 
@@ -157,7 +161,15 @@ Die beiden Gehäuse sind mit einem **Gummischlauch** verbunden, der den LED-Stre
 
 ### Zusammenbau
 
-Der Zusammenbau wird in der Präsentation gezeigt.
+1. **Vorderes „Cockpit"-Gehäuse (Eingaben).** Das 4-Tasten-Farbmodul und die zwei Button-Bricks (Play, Stop) ins lasergeschnittene vordere Gehäuse einsetzen und die Kabel nach innen führen.
+2. **Hinteres Gehäuse (Ausgabe + Elektronik).** Arduino Nano ESP32 (auf dem Breakout-Shield), DFPlayer Mini mit Lautsprecher und das OLED-Display ins hintere Gehäuse setzen, sodass das Display durch die vordere Öffnung sichtbar ist.
+3. **Die beiden Gehäuse verbinden.** Mit dem Gummischlauch verbinden und die magnetischen Steckverbinder an beiden Enden einstecken. Den NeoPixel-Streifen und die Tasten-Kabel durch den Schlauch führen, sodass der Streifen sichtbar vom Cockpit zum Tier läuft.
+4. **Alles verkabeln** gemäss Pin-Tabelle und dem Diagramm „Technischer Aufbau" oben.
+5. **Strom.** Den Nano an eine USB-C-Powerbank anschliessen. Beim Einschalten startet `main.py` das Spiel automatisch.
+
+![Zusammenbau](docs/assets/images/assembly.jpg)
+
+*(Platzhalter — Fotos vom Zusammenbau folgen.)*
 
 ### Code aufspielen
 
@@ -173,7 +185,7 @@ Der Zusammenbau wird in der Präsentation gezeigt.
 |---|---|---|
 | Taster-Polarität | `buttons.py` → `rest_state` | `True`, wenn Druck = LOW (Pull-Up); sonst `False` |
 | Pin-Zuordnung | `buttons.py` | GPIO-Pins der sechs Taster |
-| Spiel-Tempo | `boot.py` | Pausen (`sleep_ms`) zwischen den Schritten |
+| Spiel-Tempo | `main.py` | Pausen (`sleep_ms`) zwischen den Schritten |
 | LED-Geschwindigkeit & Farben | `led.py` | `sleep_ms(150)` pro LED; Farbwerte |
 | Lautstärke | `sound.py` → `player.volume` | 0–100 % |
 | Tonspuren (SD-Karte) | DFPlayer | Ordner `01`: 001 rot, 002 blau, 003 grün, 004 gelb · Ordner `02`: 001 Danke, 002 Bäh |
@@ -183,14 +195,14 @@ Der Zusammenbau wird in der Präsentation gezeigt.
 ## Code-Überblick
 
 ```
-├── boot.py       – Hauptspielablauf (Zustand, Runden, Tasten abfragen) – auf dem Board als main.py
+├── main.py       – Hauptspielablauf (Zustand, Runden, Tasten abfragen); startet beim Einschalten automatisch
 ├── display.py    – OLED-Display, Tier-Bitmaps, show_random_animal(), disappear()
 ├── led.py        – NeoPixel-Animationen, to_animal()/back_animal(), Farb-Funktionen
 ├── sound.py      – DFPlayer, play_sound_*()
 └── buttons.py    – Taster über die mp_button-Library, *_pressed()
 ```
 
-**Programmablauf.** Der Hauptablauf (`boot.py`) hält mit einer Variable fest, ob das Spiel läuft, und fragt in einer Dauerschleife die Tasten ab. Läuft das Spiel, wird ein Tier gezeigt, eine zufällige Wunschfarbe gewählt und angesagt, und dann auf die richtige Farbtaste gewartet. Jede Farbtaste löst die passende Lichtanimation und den passenden Ton aus; stimmt die Farbe, geht es zum nächsten Tier.
+**Programmablauf.** Der Hauptablauf (`main.py`) hält mit einer Variable fest, ob das Spiel läuft, und fragt in einer Dauerschleife die Tasten ab. Läuft das Spiel, wird ein Tier gezeigt, eine zufällige Wunschfarbe gewählt und angesagt, und dann auf die richtige Farbtaste gewartet. Jede Farbtaste löst die passende Lichtanimation und den passenden Ton aus; stimmt die Farbe, geht es zum nächsten Tier.
 
 **Die Module im Einzelnen:**
 - **`display.py`** – enthält die vier Tiere als Bitmaps und zeichnet sie über `framebuf` (MONO_HLSB) auf das SH1106-OLED. `show_random_animal()` zeigt ein zufälliges Tier (nie zweimal dasselbe hintereinander), `disappear()` löscht den Bildschirm. Die Bitmaps wurden mit [image2cpp](https://javl.github.io/image2cpp/) erzeugt.

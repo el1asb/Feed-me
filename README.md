@@ -147,7 +147,11 @@ The bill of materials is also available as [`hardware/BOM.csv`](hardware/BOM.csv
 
 **NeoPixel strip:** +5 V, Din (to D5), GND.
 
-*(A wiring diagram image can be added later in `hardware/wiring/`.)*
+**Technical setup / wiring overview:**
+
+![Technical setup diagram](hardware/wiring/technischer-aufbau.png)
+
+*(Placeholder — the "Technischer Aufbau" diagram from the presentation will be added here as `hardware/wiring/technischer-aufbau.png` once it is finalised.)*
 
 ### Housing (laser-cut)
 
@@ -157,7 +161,15 @@ The two housings are connected by a **rubber tube** that routes the LED strip an
 
 ### Assembly
 
-The assembly is shown in the presentation.
+1. **Front "cockpit" housing (inputs).** Mount the 4-button colour module and the two button bricks (Play, Stop) in the laser-cut front housing and route their cables inward.
+2. **Rear housing (output + electronics).** Place the Arduino Nano ESP32 (on the breakout shield), the DFPlayer Mini with speaker and the OLED display in the rear housing, so the display shows through the front opening.
+3. **Connect the two housings.** Join them with the rubber tube and plug in the magnetic connectors at both ends. Route the NeoPixel LED strip and the button cables through the tube, so the strip visibly leads from the cockpit to the animal.
+4. **Wire everything** according to the pin table and the technical-setup diagram above.
+5. **Power.** Connect the Nano to a USB-C power bank. On power-up, `main.py` starts the game automatically.
+
+![Assembly](docs/assets/images/assembly.jpg)
+
+*(Placeholder — assembly photos will follow.)*
 
 ### Uploading the code
 
@@ -173,7 +185,7 @@ The assembly is shown in the presentation.
 |---|---|---|
 | Button polarity | `buttons.py` → `rest_state` | `True` if press = LOW (pull-up); otherwise `False` |
 | Pin assignment | `buttons.py` | GPIO pins of the six buttons |
-| Game pace | `boot.py` | pauses (`sleep_ms`) between the steps |
+| Game pace | `main.py` | pauses (`sleep_ms`) between the steps |
 | LED speed & colours | `led.py` | `sleep_ms(150)` per LED; colour values |
 | Volume | `sound.py` → `player.volume` | 0–100 % |
 | Sound tracks (SD card) | DFPlayer | Folder `01`: 001 red, 002 blue, 003 green, 004 yellow · Folder `02`: 001 thank you, 002 yuck |
@@ -183,14 +195,14 @@ The assembly is shown in the presentation.
 ## Code Overview
 
 ```
-├── boot.py       – main game loop (state, rounds, button polling) – on the board as main.py
+├── main.py       – main game loop (state, rounds, button polling); starts automatically on power-up
 ├── display.py    – OLED display, animal bitmaps, show_random_animal(), disappear()
 ├── led.py        – NeoPixel animations, to_animal()/back_animal(), colour functions
 ├── sound.py      – DFPlayer, play_sound_*()
 └── buttons.py    – buttons via the mp_button library, *_pressed()
 ```
 
-**Program flow.** The main program (`boot.py`) keeps a variable for whether the game is running and polls the buttons in a continuous loop. When the game runs, an animal is shown, a random requested colour is chosen and announced, and then it waits for the correct colour button. Each colour button triggers the matching light animation and sound; if the colour is correct, it moves on to the next animal.
+**Program flow.** The main program (`main.py`) keeps a variable for whether the game is running and polls the buttons in a continuous loop. When the game runs, an animal is shown, a random requested colour is chosen and announced, and then it waits for the correct colour button. Each colour button triggers the matching light animation and sound; if the colour is correct, it moves on to the next animal.
 
 **The modules in detail:**
 - **`display.py`** – holds the four animals as bitmaps and draws them via `framebuf` (MONO_HLSB) on the SH1106 OLED. `show_random_animal()` shows a random animal (never the same one twice in a row), `disappear()` clears the screen. The bitmaps were created with [image2cpp](https://javl.github.io/image2cpp/).
