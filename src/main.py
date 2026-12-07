@@ -51,7 +51,8 @@ while True:
                 play_sound_thanks()
                 correct = True
             else:
-                play_sound_bah()      
+                play_sound_bah()
+                sleep_ms(1000)      
                 red_light_back()  
 
         elif blue_pressed():
@@ -61,6 +62,7 @@ while True:
                 correct = True
             else:
                 play_sound_bah()
+                sleep_ms(1000)  
                 blue_light_back()
 
         elif green_pressed():
@@ -70,6 +72,7 @@ while True:
                 correct = True
             else:
                 play_sound_bah()
+                sleep_ms(1000)
                 green_light_back()
 
         elif yellow_pressed():
@@ -79,6 +82,7 @@ while True:
                 correct = True
             else:
                 play_sound_bah()
+                sleep_ms(1000)
                 yellow_light_back()
 
     if game_running:
