@@ -28,7 +28,7 @@ while True:
             continue
 
     show_random_animal()
-    sleep_ms(2000)
+    sleep_ms(500)
 
     wanted_color = random.choice(["red", "blue", "green", "yellow"])
 

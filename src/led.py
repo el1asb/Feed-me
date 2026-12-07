@@ -12,7 +12,7 @@ green = (0, 50, 0)
 yellow = (100, 50, 0)
 
 def to_animal(color):
-    for index in range(20):
+    for index in range(19, -1, -1):
         pixels[index] = color
         pixels.write()
         sleep_ms(150)
@@ -20,7 +20,7 @@ def to_animal(color):
         pixels.write()
 
 def back_animal(color):
-    for index in range(19, -1, -1):
+    for index in range(20):
         pixels[index] = color
         pixels.write()
         sleep_ms(150)
