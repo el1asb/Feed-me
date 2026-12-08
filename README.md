@@ -4,7 +4,7 @@ A physical learning game for preschoolers: an animal appears on the screen and a
 
 ![The Product Feed me!](docs/assets/images/feed_me.jpg)
 
-▶️ **Demo video:** coming soon (will be filmed next week)
+▶️ **Demo video:** [watch the demo (MP4)](docs/assets/video/movie.mp4)
 
 **Team:** [Giulia Breda](https://github.com/giuliaaa11), [Elias Benz](https://github.com/el1asb)  
 **Course:** Physical Computing, OST – Autumn semester 2026
@@ -155,8 +155,6 @@ The bill of materials is also available as [`hardware/BOM.csv`](hardware/BOM.csv
 
 ![Technical setup diagram](hardware/wiring/technical-setup.png)
 
-*(Placeholder — the "Technischer Aufbau" diagram from the presentation will be added here as `hardware/wiring/technischer-aufbau.png` once it is finalised.)*
-
 ### Housing (laser-cut)
 
 Instead of 3D printing, two housings are laser-cut from **3 mm plywood**: a front "cockpit" housing for the buttons and a rear housing for the display. The curves are created with kerf bending. The laser template is in [`fabrication/`](fabrication/) (`Feed_me_Laser_Layout.ai`, `.pdf`, `.jpg`).
@@ -217,7 +215,7 @@ The two housings are connected by a **rubber tube** that routes the LED strip an
 - **Libraries:** [`mp_button`](https://github.com/ubidefeo/MicroPython-Button) (ubidefeo), [`sh1106`](https://github.com/robert-hh/SH1106) (robert-hh), [`dfplayer`](https://github.com/sebromero/micropython-dfplayer) (S. Romero, OST course)
 - **Animal graphics:** created with Google AI (Gemini), stored at `docs/assets/images/animals.jpg`
 - **Sounds:** created with Adobe Firefly (AI)
-- **License:** MIT (see `LICENSE.txt`)
+- **License:** MIT (see [`LICENSE.txt`](LICENSE.txt))
 
 ---
 

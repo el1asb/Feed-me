@@ -4,7 +4,7 @@ Ein physisches Lernspiel für Vorschulkinder: Ein Tier erscheint auf dem Bildsch
 
 ![Feed me!](docs/assets/images/feed_me.jpg)
 
-▶️ **Demo-Video:** folgt (wird nächste Woche gedreht)
+▶️ **Demo-Video:** [Demo ansehen (MP4)](docs/assets/video/movie.mp4)
 
 **Team:** [Giulia Breda](https://github.com/giuliaaa11), [Elias Benz](https://github.com/el1asb)  
 **Kurs:** Physical Computing, OST – Herbstsemester 2026
@@ -32,6 +32,10 @@ Ein physisches Lernspiel für Vorschulkinder: Ein Tier erscheint auf dem Bildsch
 **Zielgruppe.** Vorschulkinder (ca. 3–6 Jahre), die Farben kennenlernen und zuordnen. Das Tempo ist bewusst langsam und ruhig gehalten, damit kleine Kinder ohne Stress mitkommen.
 
 **Warum physisch statt App?** Grosse, bunte Tasten zum Drücken und eine sichtbare Lichtbewegung sprechen kleine Kinder viel direkter an als ein Touchscreen. Greifen und Drücken statt Wischen, echte Knöpfe statt Glasfläche, und mehrere Kinder können gemeinsam davorstehen. Es gibt keinen Bildschirm-Stress – das Objekt lädt zum Ausprobieren ein.
+
+---
+
+![Die vier Tiere im Spiel](docs/assets/images/animals.jpg)
 
 ---
 
@@ -104,7 +108,7 @@ stateDiagram-v2
 | Stromversorgung | Powerbank (USB-C) | 1 | für den Betrieb ohne PC |
 | Kleinteile | Kabel, Jumperkabel, Lötmaterial / Steckverbinder | – | |
 
-Die Stückliste liegt auch als [`hardware/BOM.csv`](hardware/BOM.csv).
+Die Stückliste liegt auch als [`hardware/bom_de.csv`](hardware/bom_de.csv).
 
 ### Software
 - **MicroPython** (Firmware für den Arduino Nano ESP32)
@@ -168,12 +172,12 @@ Die beiden Gehäuse sind mit einem **Gummischlauch** verbunden, der den LED-Stre
 ### Code aufspielen
 
 1. MicroPython-Firmware mit dem Arduino MicroPython Installer auf den Nano ESP32 aufspielen.
-2. microSD-Karte mit den Tonspuren bespielen und in den DFPlayer stecken (Ordnerstruktur siehe Configuration).
+2. microSD-Karte mit den Tonspuren bespielen und in den DFPlayer stecken (Ordnerstruktur siehe Konfiguration).
 3. Die Module `display.py`, `led.py`, `sound.py`, `buttons.py` sowie die Bibliotheken `mp_button`, `sh1106`, `dfplayer` ins Wurzelverzeichnis des Boards kopieren. (Die `dfplayer`-Library lässt sich auch per `mpremote mip install github:sebromero/micropython-dfplayer` installieren.)
 4. Den Hauptablauf als `main.py` auf das Board kopieren – diese Datei startet beim Einschalten automatisch.
-5. Betrieb ohne PC: Das Board per USB-C an eine Powerbank anschließen – das Spiel läuft dann selbstständig.
+5. Betrieb ohne PC: Das Board per USB-C an eine Powerbank anschliessen – das Spiel läuft dann selbstständig.
 
-### Configuration
+### Konfiguration
 
 | Einstellung | Datei | Beschreibung |
 |---|---|---|
@@ -211,7 +215,7 @@ Die beiden Gehäuse sind mit einem **Gummischlauch** verbunden, der den LED-Stre
 - **Bibliotheken:** [`mp_button`](https://github.com/ubidefeo/MicroPython-Button) (ubidefeo), [`sh1106`](https://github.com/robert-hh/SH1106) (robert-hh), [`dfplayer`](https://github.com/sebromero/micropython-dfplayer) (S. Romero, OST-Kurs)
 - **Tiergrafiken:** mit Google KI (Gemini) erzeugt, abgelegt unter `docs/assets/images/animals.jpg`
 - **Töne:** mit Adobe Firefly (KI) erzeugt
-- **Lizenz:** MIT (siehe `LICENSE.txt`)
+- **Lizenz:** MIT (siehe [`LICENSE.txt`](LICENSE.txt))
 
 ---
 
