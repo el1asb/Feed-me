@@ -2,7 +2,7 @@
 
 Ein physisches Lernspiel für Vorschulkinder: Ein Tier erscheint auf dem Bildschirm und wünscht sich Futter in einer bestimmten Farbe. Das Kind drückt die passende farbige Taste – eine Lichterkette trägt die „Futter-Farbe" sichtbar zum Tier, und das Tier bedankt sich (oder sagt „Bäh", wenn es die falsche Farbe war).
 
-![Die vier Tiere im Spiel](docs/assets/images/animals.jpg)
+![Feed me!](docs/assets/images/feed_me.jpg)
 
 ▶️ **Demo-Video:** folgt (wird nächste Woche gedreht)
 
@@ -149,9 +149,7 @@ Die Stückliste liegt auch als [`hardware/BOM.csv`](hardware/BOM.csv).
 
 **Technischer Aufbau / Verkabelungs-Übersicht:**
 
-![Technischer Aufbau](hardware/wiring/technischer-aufbau.png)
-
-*(Platzhalter — die Folie „Technischer Aufbau" aus der Präsentation wird hier als `hardware/wiring/technischer-aufbau.png` ergänzt, sobald sie final ist.)*
+![Technischer Aufbau](hardware/wiring/technical-setup_de.png)
 
 ### Gehäuse (lasergeschnitten)
 
@@ -166,10 +164,6 @@ Die beiden Gehäuse sind mit einem **Gummischlauch** verbunden, der den LED-Stre
 3. **Die beiden Gehäuse verbinden.** Mit dem Gummischlauch verbinden und die magnetischen Steckverbinder an beiden Enden einstecken. Den NeoPixel-Streifen und die Tasten-Kabel durch den Schlauch führen, sodass der Streifen sichtbar vom Cockpit zum Tier läuft.
 4. **Alles verkabeln** gemäss Pin-Tabelle und dem Diagramm „Technischer Aufbau" oben.
 5. **Strom.** Den Nano an eine USB-C-Powerbank anschliessen. Beim Einschalten startet `main.py` das Spiel automatisch.
-
-![Zusammenbau](docs/assets/images/assembly.jpg)
-
-*(Platzhalter — Fotos vom Zusammenbau folgen.)*
 
 ### Code aufspielen
 

@@ -1,0 +1,14 @@
+Qty,Component,Model/Type,Notes
+1,Mikrocontroller,Arduino Nano ESP32,
+1,Breakout-Shield,Terminal-/Erweiterungs-Shield fuer Nano ESP32,Nano steckt darauf; Schraubklemmen + JST
+1,Display,OLED SH1106 128x64 I2C,zeigt die Tiere
+1,LED-Streifen,NeoPixel / WS2812 (20 LEDs),Futter-Lichtanimation
+1,Soundmodul,DFPlayer Mini + microSD,spielt die Toene
+1,Lautsprecher,klein (ca. 3 W),an SPK_1 / SPK_2
+1,Farbtasten,4-Tasten-Farbmodul,rot / gelb / blau / gruen
+2,Steuertasten,Button-Brick (Button Switch),Play und Stop
+2,Gehaeuse,Sperrholz 3 mm (lasergeschnitten),vorderes + hinteres Gehaeuse
+1,Gummischlauch,flexibler Schlauch,verbindet die Gehaeuse; fuehrt LED-Streifen + Kabel
+2,Magnetische Steckverbinder,Magnet-Stecker/Buchse-Paar,an beiden Enden des Gummischlauchs (je einer pro Gehaeuse)
+1,Stromversorgung,Powerbank (USB-C),Betrieb ohne PC
+-,Kleinteile,Kabel / Jumperkabel / Loetmaterial,
