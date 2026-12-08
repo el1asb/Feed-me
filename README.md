@@ -2,14 +2,14 @@
 
 A physical learning game for preschoolers: an animal appears on the screen and asks for food of a certain colour. The child presses the matching coloured button – a light strip visibly carries the "food colour" to the animal, and the animal says thank you (or "Yuck" if it was the wrong colour).
 
-![The four animals in the game](docs/assets/images/animals.jpg)
+![The Product Feed me!](docs/assets/images/feed_me.jpg)
 
 ▶️ **Demo video:** coming soon (will be filmed next week)
 
 **Team:** [Giulia Breda](https://github.com/giuliaaa11), [Elias Benz](https://github.com/el1asb)  
 **Course:** Physical Computing, OST – Autumn semester 2026
 
-[Deutsche Version](README_DE.md)
+[Deutsche Version README](README_DE.md)
 
 ---
 
@@ -32,6 +32,10 @@ A physical learning game for preschoolers: an animal appears on the screen and a
 **Target audience.** Preschoolers (approx. 3–6 years) who are learning and matching colours. The pace is deliberately slow and calm so that small children can follow along without stress.
 
 **Why physical instead of an app?** Big, colourful buttons to press and a visible light movement speak to small children far more directly than a touchscreen. Grabbing and pressing instead of swiping, real buttons instead of a glass surface, and several children can stand in front of it together. There is no screen stress – the object invites you to try things out.
+
+---
+
+![The four animals in the game](docs/assets/images/animals.jpg)
 
 ---
 
@@ -151,6 +155,8 @@ The bill of materials is also available as [`hardware/BOM.csv`](hardware/BOM.csv
 
 ![Technical setup diagram](hardware/wiring/technical-setup.png)
 
+*(Placeholder — the "Technischer Aufbau" diagram from the presentation will be added here as `hardware/wiring/technischer-aufbau.png` once it is finalised.)*
+
 ### Housing (laser-cut)
 
 Instead of 3D printing, two housings are laser-cut from **3 mm plywood**: a front "cockpit" housing for the buttons and a rear housing for the display. The curves are created with kerf bending. The laser template is in [`fabrication/`](fabrication/) (`Feed_me_Laser_Layout.ai`, `.pdf`, `.jpg`).
@@ -164,10 +170,6 @@ The two housings are connected by a **rubber tube** that routes the LED strip an
 3. **Connect the two housings.** Join them with the rubber tube and plug in the magnetic connectors at both ends. Route the NeoPixel LED strip and the button cables through the tube, so the strip visibly leads from the cockpit to the animal.
 4. **Wire everything** according to the pin table and the technical-setup diagram above.
 5. **Power.** Connect the Nano to a USB-C power bank. On power-up, `main.py` starts the game automatically.
-
-![Assembly](docs/assets/images/assembly.jpg)
-
-*(Placeholder — assembly photos will follow.)*
 
 ### Uploading the code
 
@@ -215,7 +217,7 @@ The two housings are connected by a **rubber tube** that routes the LED strip an
 - **Libraries:** [`mp_button`](https://github.com/ubidefeo/MicroPython-Button) (ubidefeo), [`sh1106`](https://github.com/robert-hh/SH1106) (robert-hh), [`dfplayer`](https://github.com/sebromero/micropython-dfplayer) (S. Romero, OST course)
 - **Animal graphics:** created with Google AI (Gemini), stored at `docs/assets/images/animals.jpg`
 - **Sounds:** created with Adobe Firefly (AI)
-- **License:** MIT (see [`LICENSE.txt`](LICENSE.txt))
+- **License:** MIT (see `LICENSE.txt`)
 
 ---
 
